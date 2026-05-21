@@ -1,4 +1,9 @@
 import matplotlib.pyplot as plt
+from pathlib import Path
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from watermark import add_watermark
 
 fruit = {
     'banana': [.45, 7, '🍌'],
@@ -51,4 +56,5 @@ plt.ylabel('USD / pound')
 plt.legend([plt.plot([], [], 'o')[0], plt.plot([], [], 'oC2')[0]],
            ['Fruit', 'Vegetable'],
            labelcolor="markerfacecolor")
+add_watermark()
 plt.show()

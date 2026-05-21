@@ -1,8 +1,13 @@
 from collections import OrderedDict
 import matplotlib.pyplot as plt
 from operator import itemgetter
+from pathlib import Path
 import requests
 import re
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from watermark import add_watermark
 # from https://www.businesstravelnews.com/Corporate-Travel-100/2018
 
 s = """Deloitte
@@ -119,4 +124,5 @@ plt.barh(*zip(*OrderedDict(sorted(volumePerCompany.items(), key=itemgetter(1))).
 plt.xlabel('$M')
 plt.title('2017 U.S.-Booked Air Volume')
 plt.gca().get_xaxis().get_major_formatter().set_scientific(False)
+add_watermark()
 plt.show()

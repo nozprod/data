@@ -1,6 +1,11 @@
 from collections import OrderedDict
 import matplotlib.pyplot as plt
 from operator import itemgetter
+from pathlib import Path
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from watermark import add_watermark
 # from https://stores.org/stores-top-retailers-2018/
 
 s = """Walmart	$374.80	Bentonville, Ark.	5,328
@@ -114,4 +119,5 @@ plt.barh(*zip(*OrderedDict(sorted(salesPerStore.items(), key=itemgetter(1))).ite
 plt.xlabel('$')
 plt.title('Annual Sales per Store')
 plt.gca().get_xaxis().get_major_formatter().set_scientific(False)
+add_watermark()
 plt.show()

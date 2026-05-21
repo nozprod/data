@@ -1,4 +1,9 @@
 import matplotlib.pyplot as plt
+from pathlib import Path
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from watermark import add_watermark
 
 map = {
     'Amazon': [4836, 164, 3.8],
@@ -79,4 +84,5 @@ plt.ylabel('Entry level compensation')
 plt.legend([plt.plot([], [], 'o')[0] for i in range(3)],
            ['West coast', 'Rest of USA', 'Rest of World'],
            labelcolor=['C0', 'C1', 'C2'])
+add_watermark()
 plt.show()
